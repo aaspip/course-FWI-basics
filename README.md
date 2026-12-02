@@ -31,6 +31,7 @@ An interactive short course on acoustic wave propagation, inverse problems, grad
 |---|---|
 | 06 — A textbook cycle-skipping example | [![Open in Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/aaspip/course-FWI-basics/blob/main/06_textbook_cycle_skipping.ipynb) |
 | 07 — Effects of initial models | [![Open in Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/aaspip/course-FWI-basics/blob/main/07_acoustic_FWI_basics_initialmodels_multiscale.ipynb) |
+| 08 — When PSDM beats FWI | [![Open in Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/aaspip/course-FWI-basics/blob/main/08_when_PSDM_beats_FWI.ipynb) |
 
 ## Migration Lab 
 | Notebook | Run |
