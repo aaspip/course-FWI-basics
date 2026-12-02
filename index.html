@@ -1,1 +1,192 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Fundamentals of FWI</title><style>*{box-sizing:border-box}body{margin:0;font:16px/1.65 system-ui,sans-serif;color:#183047;background:#f3f6f8}header{background:#132e46;color:white;padding:32px max(5%,calc((100% - 960px)/2)) 48px}nav{display:flex;gap:24px;flex-wrap:wrap}nav a{color:white}h1{font-size:clamp(2rem,5vw,3.4rem);line-height:1.12;margin:32px 0 16px}header p{color:#d9e9ef;max-width:720px}main{max-width:1000px;margin:auto;padding:30px 20px}article{display:flex;align-items:center;gap:18px;background:white;border:1px solid #dce5eb;padding:20px;margin:12px 0;border-radius:12px}article div{flex:1}h3,p{margin:0 0 8px}.num{font-weight:800;font-size:24px;color:#087e83}.button{background:#087e83;color:white;padding:10px 15px;border-radius:7px;text-decoration:none;white-space:nowrap}a{color:#086970}a:focus-visible{outline:3px solid orange}section{margin-bottom:34px}footer{border-top:1px solid #dce5eb;padding:20px 0;color:#526879}@media(max-width:600px){article{flex-wrap:wrap}.button{margin-left:45px}}</style></head><body><header><nav><a href="#notebooks">Notebooks</a><a href="#setup">Getting started</a><a href="https://github.com/aaspip/course-FWI-basics">GitHub</a></nav><h1>Fundamentals of Full Waveform Inversion</h1><p>Interactive short course · Explore seismic wave physics, inverse problems and velocity reconstruction through hands-on GeoFWI experiments.</p><p>Python · Google Colab · CPU or GPU · No local installation</p></header><main><section id="notebooks"><h2>Interactive notebooks</h2><article><span class="num">01</span><div><h3>Seismic Wave Propagation</h3><p>Explore acoustic physics, finite differences, sources and receivers.</p></div><a class="button" href="https://colab.research.google.com/github/aaspip/course-FWI-basics/blob/main/01_wave_propagation.ipynb">Open in Colab ↗</a></article><article><span class="num">02</span><div><h3>Seismic Forward and Inverse Problems</h3><p>Connect model parameters to observations, residuals, and objective landscapes.</p></div><a class="button" href="https://colab.research.google.com/github/aaspip/course-FWI-basics/blob/main/02_forward_inverse.ipynb">Open in Colab ↗</a></article><article><span class="num">03</span><div><h3>FWI Gradient and Optimization</h3><p>Derive the gradient, verify it numerically, and investigate an update.</p></div><a class="button" href="https://colab.research.google.com/github/aaspip/course-FWI-basics/blob/main/03_fwi_gradient.ipynb">Open in Colab ↗</a></article><article><span class="num">04</span><div><h3>Full Waveform Inversion: Numerical Examples</h3><p>Run a complete model-reconstruction workflow and evaluate its limitations.</p></div><a class="button" href="https://colab.research.google.com/github/aaspip/course-FWI-basics/blob/main/04_fwi_example.ipynb">Open in Colab ↗</a></article><article><span class="num">05</span><div><h3>Cycle Skipping and Multiscale FWI</h3><p>Understand nonconvex waveform objectives and compare frequency continuation with single-scale inversion.</p></div><a class="button" href="https://colab.research.google.com/github/aaspip/course-FWI-basics/blob/main/05_multiscale_fwi.ipynb">Open in Colab ↗</a></article></section><section id="setup"><h2>Getting started</h2><ol><li>Sign in to Google and open a notebook.</li><li>Optionally select Runtime → Change runtime type → GPU.</li><li>Connect and execute cells in order, including setup and data retrieval.</li><li>Save a personal copy in Drive.</li></ol><p>All notebooks are standalone. A browser and internet connection are required. The official GeoFWI archive is approximately 2 GB; the notebooks attempt partial downloads first. If retrieval fails, retry or upload geofwi.npy to the geofwi_cache folder in Colab.</p></section><section><h2>Data and references</h2><p><a href="https://doi.org/10.5281/zenodo.18603709">GeoFWI dataset</a> · <a href="https://doi.org/10.1029/2025JH001037">GeoFWI paper</a> · <a href="https://doi.org/10.1190/1.3238367">FWI overview</a></p></section><footer>Fundamentals of FWI · Interactive educational materials</footer></main></body></html>
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Fundamentals of FWI</title>
+  <style>
+    * { box-sizing: border-box; }
+    body { margin:0; font:16px/1.65 system-ui,sans-serif; color:#183047; background:#f3f6f8; }
+    header { background:#132e46; color:white; padding:32px max(5%,calc((100% - 960px)/2)) 48px; }
+    nav { display:flex; gap:12px 24px; flex-wrap:wrap; }
+    nav a { color:white; }
+    h1 { font-size:clamp(2rem,5vw,3.4rem); line-height:1.12; margin:32px 0 16px; }
+    header p { color:#d9e9ef; max-width:720px; }
+    .hero { display:flex; align-items:center; gap:32px; flex-wrap:wrap; }
+    .hero-text { flex:1 1 300px; }
+    .qr { text-align:center; margin:24px 0 0; width:180px; }
+    .qr img { display:block; width:150px; height:150px; object-fit:contain; margin:0 auto 8px; background:white; border:6px solid white; border-radius:6px; }
+    .qr figcaption { font-size:13px; color:#d9e9ef; }
+    main { max-width:1000px; margin:auto; padding:30px 20px; }
+    article { display:flex; align-items:center; gap:18px; background:white; border:1px solid #dce5eb; padding:20px; margin:12px 0; border-radius:12px; }
+    article div { flex:1; min-width:0; }
+    h3,p { margin:0 0 8px; }
+    article h3:last-child { margin-bottom:0; }
+    .num { font-weight:800; font-size:24px; color:#087e83; min-width:32px; }
+    .button { background:#087e83; color:white; padding:10px 15px; border-radius:7px; text-decoration:none; white-space:nowrap; }
+    .button:hover { background:#086970; }
+    a { color:#086970; }
+    a:focus-visible { outline:3px solid orange; outline-offset:3px; }
+    section { margin-bottom:34px; }
+    footer { border-top:1px solid #dce5eb; padding:20px 0; color:#526879; }
+    @media(max-width:600px) { article { flex-wrap:wrap; } .button { margin-left:50px; } .hero { gap:0; } }
+  </style>
+</head>
+<body>
+<header>
+  <nav aria-label="Course navigation">
+    <a href="#overview">Overview</a>
+    <a href="#basic">Basic FWI</a>
+    <a href="#intermediate">Intermediate FWI</a>
+    <a href="#migration">Migration Lab</a>
+    <a href="#setup">Getting started</a>
+    <a href="#references">References</a>
+    <a href="https://github.com/aaspip/course-FWI-basics">GitHub</a>
+  </nav>
+  <div class="hero">
+    <div class="hero-text">
+      <h1>Fundamentals of Full Waveform Inversion (FWI)</h1>
+      <p>Interactive short course · Hands-on seismic modeling, inversion and migration experiments.</p>
+      <p>Python · Google Colab · CPU or GPU · No local installation</p>
+    </div>
+    <figure class="qr">
+      <a href="https://aaspip.github.io/course-FWI-basics/"><img src="./FWI_Short_Course_QR.png" alt="QR code for the FWI short course website" width="150" height="150"></a>
+      <figcaption>Scan to open the course website.</figcaption>
+    </figure>
+  </div>
+</header>
+<main>
+  <section id="overview">
+    <h2>Course Overview</h2>
+    <p>Explore acoustic wave propagation, inverse problems, FWI gradients, numerical inversion and frequency continuation with GeoFWI velocity models. The intermediate exercises and migration labs extend these concepts through practical examples.</p>
+    <p><strong>12 interactive notebooks:</strong> 5 basic FWI exercises, 3 intermediate FWI exercises and 4 migration labs.</p>
+  </section>
+  <!-- Notebook catalog synchronized with README.md -->
+  <div id="notebooks">
+    <section id="basic">
+      <h2>Interactive notebooks (Basic concepts)</h2>
+      <article>
+        <span class="num">01</span>
+        <div>
+          <h3>Seismic Wave Propagation</h3>
+          <p>Explore acoustic physics, finite differences, sources and receivers.</p>
+        </div>
+        <a class="button" href="https://colab.research.google.com/github/aaspip/course-FWI-basics/blob/main/01_wave_propagation.ipynb" aria-label="Open Seismic Wave Propagation in Colab">Open in Colab ↗</a>
+      </article>
+      <article>
+        <span class="num">02</span>
+        <div>
+          <h3>Seismic Forward and Inverse Problems</h3>
+          <p>Connect model parameters to observations, residuals, and objective landscapes.</p>
+        </div>
+        <a class="button" href="https://colab.research.google.com/github/aaspip/course-FWI-basics/blob/main/02_forward_inverse.ipynb" aria-label="Open Seismic Forward and Inverse Problems in Colab">Open in Colab ↗</a>
+      </article>
+      <article>
+        <span class="num">03</span>
+        <div>
+          <h3>FWI Gradient and Optimization</h3>
+          <p>Derive the gradient, verify it numerically, and investigate an update.</p>
+        </div>
+        <a class="button" href="https://colab.research.google.com/github/aaspip/course-FWI-basics/blob/main/03_fwi_gradient.ipynb" aria-label="Open FWI Gradient and Optimization in Colab">Open in Colab ↗</a>
+      </article>
+      <article>
+        <span class="num">04</span>
+        <div>
+          <h3>Full Waveform Inversion: Numerical Examples</h3>
+          <p>Run a complete model-reconstruction workflow and evaluate its limitations.</p>
+        </div>
+        <a class="button" href="https://colab.research.google.com/github/aaspip/course-FWI-basics/blob/main/04_fwi_example.ipynb" aria-label="Open Full Waveform Inversion: Numerical Examples in Colab">Open in Colab ↗</a>
+      </article>
+      <article>
+        <span class="num">05</span>
+        <div>
+          <h3>Cycle Skipping and Multiscale FWI</h3>
+          <p>Explore nonconvex waveform objectives and frequency continuation.</p>
+        </div>
+        <a class="button" href="https://colab.research.google.com/github/aaspip/course-FWI-basics/blob/main/05_multiscale_fwi.ipynb" aria-label="Open Cycle Skipping and Multiscale FWI in Colab">Open in Colab ↗</a>
+      </article>
+    </section>
+    <section id="intermediate">
+      <h2>Interactive notebooks (Intermediate concepts)</h2>
+      <article>
+        <span class="num">06</span>
+        <div>
+          <h3>A textbook cycle-skipping example</h3>
+          <p>Explore the cycle-skipping problem.</p>
+        </div>
+        <a class="button" href="https://colab.research.google.com/github/aaspip/course-FWI-basics/blob/main/06_textbook_cycle_skipping.ipynb" aria-label="Open A textbook cycle-skipping example in Colab">Open in Colab ↗</a>
+      </article>
+      <article>
+        <span class="num">07</span>
+        <div>
+          <h3>Effects of initial models</h3>
+          <p>Investigate the influence of starting models on acoustic FWI.</p>
+        </div>
+        <a class="button" href="https://colab.research.google.com/github/aaspip/course-FWI-basics/blob/main/07_acoustic_FWI_basics_initialmodels_multiscale.ipynb" aria-label="Open Effects of initial models in Colab">Open in Colab ↗</a>
+      </article>
+      <article>
+        <span class="num">08</span>
+        <div>
+          <h3>When PSDM beats FWI</h3>
+          <p>Explore the comparison between prestack depth migration and FWI.</p>
+        </div>
+        <a class="button" href="https://colab.research.google.com/github/aaspip/course-FWI-basics/blob/main/08_when_PSDM_beats_FWI.ipynb" aria-label="Open When PSDM beats FWI in Colab">Open in Colab ↗</a>
+      </article>
+    </section>
+    <section id="migration">
+      <h2>Migration Lab</h2>
+      <article>
+        <span class="num">M1</span>
+        <div>
+          <h3>Kirchhoff Poststack Depth Migration</h3>
+        </div>
+        <a class="button" href="https://colab.research.google.com/github/aaspip/course-FWI-basics/blob/main/lab-migration/Lab-Migration-Poststack_Kirchhoff_Depth_Migration.ipynb" aria-label="Open Kirchhoff Poststack Depth Migration in Colab">Open in Colab ↗</a>
+      </article>
+      <article>
+        <span class="num">M2</span>
+        <div>
+          <h3>Kirchhoff Prestack Time/Depth Migration</h3>
+        </div>
+        <a class="button" href="https://colab.research.google.com/github/aaspip/course-FWI-basics/blob/main/lab-migration/Lab-Migration-Prestack_Kirchhoff_Time_and_Depth_Migration.ipynb" aria-label="Open Kirchhoff Prestack Time/Depth Migration in Colab">Open in Colab ↗</a>
+      </article>
+      <article>
+        <span class="num">M3</span>
+        <div>
+          <h3>Benchmark Poststack Depth Migration</h3>
+        </div>
+        <a class="button" href="https://colab.research.google.com/github/aaspip/course-FWI-basics/blob/main/lab-migration/Lab-Migration-Poststack_Migration_Method_Comparison_Stolt_PhaseShift_OnewayFD_RTM.ipynb" aria-label="Open Benchmark Poststack Depth Migration in Colab">Open in Colab ↗</a>
+      </article>
+      <article>
+        <span class="num">M4</span>
+        <div>
+          <h3>Benchmark Poststack Depth Migration with Lateral Variation</h3>
+        </div>
+        <a class="button" href="https://colab.research.google.com/github/aaspip/course-FWI-basics/blob/main/lab-migration/Lab-Migration-Poststack_Migration_Lateral_Velocity_Comparison_SSF_PSPI.ipynb" aria-label="Open Benchmark Poststack Depth Migration with Lateral Variation in Colab">Open in Colab ↗</a>
+      </article>
+    </section>
+  </div>
+  <section id="setup">
+    <h2>Running in Colab</h2>
+    <ol>
+      <li>Sign in to Google and open a notebook using its Colab button.</li>
+      <li>Optionally choose <strong>Runtime → Change runtime type → GPU</strong>. CPU execution is supported.</li>
+      <li>Connect and run cells in order (Shift+Enter), including setup and data retrieval.</li>
+      <li>To keep your work, choose <strong>File → Save a copy in Drive</strong>.</li>
+    </ol>
+    <p>Only a modern browser and internet connection are needed. Missing dependencies are installed by the notebooks.</p>
+    <p>As described in the README, the GeoFWI loader attempts byte-range access to the official archive and may download approximately 2 GB if that is unavailable. New sessions may repeat the download. If retrieval fails, retry or place the official <code>geofwi.npy</code> in <code>geofwi_cache/</code>.</p>
+    <p>The exercises use small 2-D acoustic models and an explicit differentiable solver. GPU availability and execution times depend on Colab resources.</p>
+  </section>
+  <section id="references">
+    <h2>Data and references</h2>
+    <ul>
+      <li><a href="https://doi.org/10.5281/zenodo.18603709">GeoFWI dataset</a></li>
+      <li><a href="https://doi.org/10.1029/2025JH001037">Li et al. (2026), GeoFWI</a></li>
+      <li><a href="https://doi.org/10.1190/1.1441754">Tarantola (1984), Inversion of seismic reflection data in the acoustic approximation</a></li>
+      <li><a href="https://doi.org/10.1190/1.3238367">Virieux and Operto (2009), An overview of full-waveform inversion in exploration geophysics</a></li>
+    </ul>
+  </section>
+  <footer>Fundamentals of FWI · Interactive educational materials · <a href="https://github.com/aaspip/course-FWI-basics/blob/main/README.md">Course README</a></footer>
+</main>
+</body>
+</html>
