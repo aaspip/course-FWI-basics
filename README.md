@@ -16,7 +16,7 @@
 
 An interactive short course on acoustic wave propagation, inverse problems, gradients, numerical FWI and frequency continuation using GeoFWI velocity models.
 
-## Interactive notebooks
+## Interactive notebooks (Basic concepts)
 
 | Notebook | Run |
 |---|---|
@@ -25,6 +25,12 @@ An interactive short course on acoustic wave propagation, inverse problems, grad
 | 03 — FWI Gradient and Optimization | [![Open in Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/aaspip/course-FWI-basics/blob/main/03_fwi_gradient.ipynb) |
 | 04 — Full Waveform Inversion: Numerical Examples | [![Open in Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/aaspip/course-FWI-basics/blob/main/04_fwi_example.ipynb) |
 | 05 — Cycle Skipping and Multiscale FWI | [![Open in Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/aaspip/course-FWI-basics/blob/main/05_multiscale_fwi.ipynb) |
+
+## Interactive notebooks (Intermediate concepts)
+| Notebook | Run |
+|---|---|
+| 06 — A textbook cycle-skipping example | [![Open in Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/aaspip/course-FWI-basics/blob/main/06_textbook_cycle_skipping.ipynb) |
+
 
 ## Running in Colab
 
