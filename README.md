@@ -34,7 +34,7 @@ An interactive short course on acoustic wave propagation, inverse problems, grad
 ## Migration Lab 
 | Notebook | Run |
 |---|---|
-| Kirchhoff Prestack Time/Depth Migration | [![Open in Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github.com/aaspip/course-FWI-basics/blob/main/lab-migration/Lab-Migration-Prestack_Kirchhoff_Time_and_Depth_Migration.ipynb) |
+| Kirchhoff Prestack Time/Depth Migration | [![Open in Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/aaspip/course-FWI-basics/blob/main/lab-migration/Lab-Migration-Prestack_Kirchhoff_Time_and_Depth_Migration.ipynb) |
 
 
 
