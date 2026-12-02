@@ -34,7 +34,10 @@ An interactive short course on acoustic wave propagation, inverse problems, grad
 ## Migration Lab 
 | Notebook | Run |
 |---|---|
+| Kirchhoff Poststack Depth Migration | [![Open in Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/aaspip/course-FWI-basics/blob/main/lab-migration/Lab-Migration-Poststack_Kirchhoff_Depth_Migration.ipynb) |
 | Kirchhoff Prestack Time/Depth Migration | [![Open in Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/aaspip/course-FWI-basics/blob/main/lab-migration/Lab-Migration-Prestack_Kirchhoff_Time_and_Depth_Migration.ipynb) |
+| Benchmark Poststack Depth Migration | [![Open in Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/aaspip/course-FWI-basics/blob/main/lab-migration/Lab-Migration-Poststack_Migration_Method_Comparison_Stolt_PhaseShift_OnewayFD_RTM.ipynb) |
+| Benchmark Poststack Depth Migration with Lateral Variation | [![Open in Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/aaspip/course-FWI-basics/blob/main/lab-migration/Lab-Migration-Poststack_Migration_Lateral_Velocity_Comparison_SSF_PSPI.ipynb) |
 
 
 
